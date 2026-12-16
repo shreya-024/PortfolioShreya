@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffe8f0;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --ink: #3a2a4f;
+  --soft: #6d5a85;
+  --accent: #f08aa4;
+  --accent2: #a98ae8;
+  --chip: rgba(207, 186, 246, 0.35);
+}
+
+html.dark {
+  --bg: #150f29;
+  --glass: rgba(34, 24, 62, 0.6);
+  --glass-border: rgba(190, 160, 255, 0.22);
+  --ink: #f5ecff;
+  --soft: #bfaedf;
+  --accent: #ff9cb8;
+  --accent2: #b79cff;
+  --chip: rgba(183, 156, 255, 0.2);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+body {
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1.5px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 20px 60px -20px rgba(120, 70, 160, 0.35);
+  border-radius: 28px;
+}
+
+.chip {
+  background: var(--chip);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4), filter 0.2s;
+  box-shadow: 0 8px 20px -8px var(--accent);
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.05);
+}
+.btn-ghost {
+  background: var(--chip);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.h-display {
+  font-family: Fredoka, ui-rounded, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
