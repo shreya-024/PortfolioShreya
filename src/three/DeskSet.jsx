@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBox, Sparkles } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { scroll, world, smooth01 } from '../scroll';
 import { sitAmount } from '../story';
@@ -132,7 +132,6 @@ function Mug() {
         <circleGeometry args={[0.034, 18]} />
         {mat('#b87a5a')}
       </mesh>
-      <Sparkles count={6} scale={[0.1, 0.25, 0.1]} position={[0, 0.2, 0]} size={2.5} speed={0.4} color="#ffffff" opacity={0.7} />
     </group>
   );
 }

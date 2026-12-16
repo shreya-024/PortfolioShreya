@@ -4,7 +4,7 @@ import { scroll, smooth01 } from '../scroll';
 
 // A card that fades in and out over a scroll range. Driven by the gsap ticker,
 // so it never triggers React renders while scrolling.
-export default function Panel({ range, side = 'right', children, className = '' }) {
+export default function Panel({ range, side = 'right', children, className = '', mobileDock = false }) {
   const wrap = useRef();
   const card = useRef();
 
@@ -29,14 +29,15 @@ export default function Panel({ range, side = 'right', children, className = '' 
 
   const pos =
     side === 'right'
-      ? 'items-end justify-center px-4 pb-5 md:items-center md:justify-end md:px-0 md:pb-0 md:pr-[6vw]'
+      ? 'items-end justify-center px-4 pb-5 md:items-center md:justify-end md:px-0 md:pb-0 md:pr-[3.5vw]'
       : 'items-end justify-center px-5 pb-8 md:items-center md:justify-start md:px-0 md:pb-0 md:pl-[7vw]';
+  const mobilePosition = mobileDock ? 'items-end justify-center px-3 pb-3' : '';
 
   return (
-    <div ref={wrap} className={`pointer-events-none fixed inset-0 z-10 flex ${pos}`} style={{ visibility: 'hidden' }}>
+    <div ref={wrap} className={`pointer-events-none fixed inset-0 z-10 flex ${mobilePosition || pos}`} style={{ visibility: 'hidden' }}>
       <div
         ref={card}
-        className={`glass w-full max-w-[560px] overflow-y-auto p-5 no-scrollbar max-h-[44vh] sm:p-6 md:max-h-[78vh] md:w-[min(440px,38vw)] ${className}`}
+        className={`glass w-full max-w-[560px] overflow-y-auto no-scrollbar ${mobileDock ? 'max-h-[70vh]' : 'max-h-[44vh]'} p-5 sm:p-6 md:max-h-[78vh] md:w-[min(440px,38vw)] ${className}`}
       >
         {children}
       </div>

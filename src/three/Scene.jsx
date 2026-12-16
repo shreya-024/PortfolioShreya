@@ -24,10 +24,15 @@ function CameraRig() {
     const f = [cx + 2.2, 1.55, 4.5, cx + 0.2, 1.0, 0];
     const w = smooth01((p - 0.4) / 0.1);
     const v = d.map((a, i) => a + (f[i] - a) * w);
+    const wins = smooth01((p - 0.81) / 0.025) * (1 - smooth01((p - 0.92) / 0.02));
 
     const { p: pos, l: look } = tmp.current;
     look.set(v[3], v[4], v[5]);
     pos.set(v[0], v[1], v[2]);
+    // Center the avatar and trophy in the stage area beside the Wins card.
+    pos.x += wins * 0.48;
+    look.x += wins * 0.48;
+    if (portrait) look.y -= wins * 0.38;
     // pull back on tall screens so she still fits
     if (portrait) pos.sub(look).multiplyScalar(1.45).add(look);
 
@@ -76,7 +81,7 @@ export default function Scene({ dark, mobile, onReady }) {
       <Suspense fallback={null}>
         <World lite={mobile} shadows={shadows} />
         <DeskSet shadows={shadows} />
-        <Stops />
+        <Stops mobile={mobile} />
         <Character shadows={shadows} />
         <CameraRig />
         <ReadySignal onReady={onReady} />

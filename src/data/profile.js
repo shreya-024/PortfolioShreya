@@ -16,21 +16,21 @@ export const profile = {
   ],
 
   about:
-    'Data Science & AI student who likes turning ideas into systems that actually run. RAG pipelines, real-time apps, distributed backends. Placement coordinator, community organiser and DSA nerd on the side.',
+    'Data Science & AI student who likes turning ideas into systems that actually run. RAG pipelines, real-time apps, distributed backends. Freelancer, community organiser and DSA nerd on the side.',
 
   stats: [
     { k: '8.90', v: 'CGPA' },
     { k: '500+', v: 'DSA problems' },
     { k: '1451', v: 'CodeChef' },
-    { k: '1053', v: 'Codeforces' },
+    { k: 'LinkedIn CoachIn Mentee', v: '2025' },
   ],
 
   skills: {
-    Languages: ['Java', 'Python', 'SQL', 'C', 'JavaScript'],
     'AI / ML': ['RAG', 'Sentence Transformers', 'TensorFlow', 'OpenCV', 'NumPy', 'Pandas'],
     'Web & Backend': ['FastAPI', 'REST APIs', 'React', 'HTML', 'CSS'],
     'Data & Infra': ['MongoDB', 'Supabase', 'Qdrant', 'Redis', 'Docker', 'Kubernetes', 'Git'],
     'Core CS': ['DSA', 'OOP', 'OS', 'DBMS', 'Distributed Systems', 'System Design'],
+    Languages: ['Java', 'Python', 'SQL'],
   },
 
   experience: [
@@ -49,13 +49,18 @@ export const profile = {
       when: 'Feb 2025 to now',
       points: ['Taught an ML workshop to 20+ students', 'Run AI workshops and community events'],
     },
+    {
+      role: 'Junior Placement Coordinator',
+      org: 'IIIT Naya Raipur',
+      when: '2025 to now',
+      points: ['Support placement coordination for students'],
+    },
   ],
 
   achievements: [
-    { icon: '🏆', text: 'National Finalist, ATF AlgoUniversity' },
-    { icon: '🎯', text: 'CodeChef 1451 and Codeforces 1053' },
-    { icon: '💯', text: '500+ DSA problems solved' },
-    { icon: '🤝', text: 'Junior Placement Coordinator, IIIT Naya Raipur' },
+    { text: 'National Finalist, ATF AlgoUniversity' },
+    { text: 'CodeChef 1451 and Codeforces 1053' },
+    { text: '500+ DSA problems solved' },
   ],
 
   certs: [

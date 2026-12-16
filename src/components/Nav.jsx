@@ -20,7 +20,7 @@ export default function Nav({ dark, onToggleDark, onToggleLite }) {
         if (!d) return;
         const on = i === active;
         d.style.transform = on ? 'scale(1.5)' : 'scale(1)';
-        d.style.background = on ? 'var(--accent)' : 'var(--chip)';
+        d.style.background = on ? 'var(--accent)' : 'var(--accent2)';
       });
     };
     gsap.ticker.add(tick);
@@ -57,8 +57,8 @@ export default function Nav({ dark, onToggleDark, onToggleLite }) {
             title={s.label}
             aria-label={s.label}
             ref={(el) => (dots.current[i] = el)}
-            className="h-2.5 w-2.5 rounded-full transition-all duration-300"
-            style={{ background: 'var(--chip)' }}
+            className="h-2.5 w-2.5 rounded-full border border-white/80 shadow-[0_0_5px_rgba(20,12,40,0.55)] transition-all duration-300"
+            style={{ background: 'var(--accent2)' }}
           />
         ))}
       </nav>

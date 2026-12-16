@@ -90,7 +90,11 @@ export function ProjectsContent() {
   const [i, setI] = useState(0);
   const n = projects.length;
   const p = projects[i];
-  const go = (d) => setI((v) => (v + d + n) % n);
+  const select = (next) => {
+    setI(next);
+    window.dispatchEvent(new CustomEvent('portfolio-project-change', { detail: next }));
+  };
+  const go = (d) => select((i + d + n) % n);
   return (
     <>
       <Title kicker={`Projects ${i + 1}/${n}`}>{p.title}</Title>
@@ -133,7 +137,7 @@ export function ProjectsContent() {
             {projects.map((q, k) => (
               <button
                 key={q.id}
-                onClick={() => setI(k)}
+                onClick={() => select(k)}
                 aria-label={q.title}
                 className="h-2 rounded-full transition-all"
                 style={{ width: k === i ? 22 : 8, background: k === i ? 'var(--accent)' : 'var(--chip)' }}
@@ -152,22 +156,24 @@ export function ProjectsContent() {
 export function AchievementsContent() {
   return (
     <>
-      <Title kicker="Wins">Little trophies</Title>
-      <ul className="space-y-2">
-        {profile.achievements.map((a) => (
-          <li key={a.text} className="flex items-center gap-3 rounded-2xl px-3 py-2 text-[0.9rem] font-bold" style={{ background: 'var(--chip)' }}>
-            <span className="text-lg">{a.icon}</span>
-            {a.text}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <section className="glass rounded-3xl p-5 sm:p-6">
+        <Title kicker="Wins">Little trophies</Title>
+        <ul className="space-y-2">
+          {profile.achievements.map((a) => (
+            <li key={a.text} className="rounded-2xl px-3 py-2 text-[0.9rem] font-bold" style={{ background: 'var(--chip)' }}>
+              {a.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="glass mt-3 rounded-3xl p-4 sm:p-5">
+        <div className="mb-2 flex items-center gap-2 text-[0.72rem] font-extrabold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+          Certifications
+        </div>
         {profile.certs.map((c) => (
-          <a key={c.text} href={c.href} target="_blank" rel="noreferrer" className="chip underline-offset-2 hover:underline">
-            {c.text}
-          </a>
+          <a key={c.text} href={c.href} target="_blank" rel="noreferrer" className="mb-1 block rounded-xl px-3 py-2 text-[0.9rem] font-bold underline-offset-2 hover:underline" style={{ background: 'var(--chip)' }}>{c.text}</a>
         ))}
-      </div>
+      </section>
     </>
   );
 }

@@ -47,7 +47,12 @@ function Story({ dark, onToggleDark, onToggleLite }) {
       {SECTIONS.filter((s) => s.range).map((s) => {
         const Content = PANELS[s.id];
         return (
-          <Panel key={s.id} range={s.range}>
+          <Panel
+            key={s.id}
+            range={s.range}
+            mobileDock={mobile && s.id === 'achievements'}
+            className={s.id === 'achievements' ? '!bg-transparent !border-0 !shadow-none !backdrop-blur-0 !p-0' : ''}
+          >
             <Content />
           </Panel>
         );

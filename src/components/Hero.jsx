@@ -30,9 +30,6 @@ export default function Hero({ started }) {
   return (
     <div ref={wrap} className="pointer-events-none fixed inset-0 z-10">
       <div ref={intro} className="absolute inset-x-0 bottom-[9vh] px-6 text-center md:bottom-auto md:left-[7vw] md:right-auto md:top-1/2 md:max-w-[44vw] md:-translate-y-1/2 md:px-0 md:text-left">
-        <div className="hero-in mb-3 inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em]" style={{ background: 'var(--glass)', color: 'var(--accent)', border: '1.5px solid var(--glass-border)' }}>
-          Portfolio 2026
-        </div>
         <h1 className="hero-in h-display text-[2.6rem] font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
           Hi, I'm <span style={{ color: 'var(--accent)' }}>{profile.first}</span>.
         </h1>

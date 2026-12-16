@@ -10,9 +10,9 @@ export const X_KEYS = [
   [0.62, [7]],
   [0.68, [14]],
   [0.78, [14]],
-  [0.84, [21]],
-  [0.9, [21]],
-  [0.955, [28]],
+  [0.84, [19.5]],
+  [0.9, [19.5]],
+  [0.94, [28]],
   [1, [28]],
 ];
 
@@ -39,7 +39,7 @@ export const SECTIONS = [
   { id: 'experience', label: 'Experience', range: [0.54, 0.65], at: 0.59 },
   { id: 'projects', label: 'Projects', range: [0.665, 0.805], at: 0.735 },
   { id: 'achievements', label: 'Wins', range: [0.82, 0.92], at: 0.875 },
-  { id: 'contact', label: 'Contact', range: [0.935, 1.02], at: 0.985 },
+  { id: 'contact', label: 'Contact', range: [0.935, 1.02], at: 0.98 },
 ];
 
 export const SCROLL_HEIGHT_VH = 1000;
